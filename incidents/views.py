@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse
-from django.views.generic import CreateView, DetailView, ListView
+from django.views.generic import CreateView, DetailView, ListView, TemplateView
 from .forms import IncidentForm
 from .models import Incident
 
@@ -34,3 +34,7 @@ class IncidentCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         return reverse("incidents:detail", kwargs={"pk": self.object.pk})
+
+class HomeView(TemplateView):
+    """Public CV landing page. No private data is shown here."""
+    template_name = "home.html"
