@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}Delete {{ incident.reference }} · Incident Desk{% endblock %}
+{% block content %}<a class="back-link" href="{% url 'incidents:detail' incident.pk %}">← {{ incident.reference }}</a>
+<div class="detail-heading"><p class="eyebrow">ADMINISTRATOR ACTION</p><h1>Delete {{ incident.reference }}?</h1></div>
+<section class="card detail-card"><p>You are about to permanently delete <strong>{{ incident.title }}</strong>. This cannot be undone.</p>
+<form method="post">{% csrf_token %}<button class="button-primary" type="submit">Yes, delete permanently</button> <a class="text-link" href="{% url 'incidents:detail' incident.pk %}">Cancel</a></form></section>{% endblock %}
